@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --color-primary: #173F32;
+  --color-primary-action: #216A4A;
+  --color-green-accent: #2E8058;
+
+  --color-background: #F6F4EC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E3F1E7;
+
+  --color-text-primary: #17231D;
+  --color-text-secondary: #5D6B63;
+
+  --color-info-bg: #E8F0EF;
+  --color-info-text: #1B5254;
+  --color-warning-bg: #FCEFD7;
+  --color-warning-text: #6F4B12;
+
+  --color-danger: #B8423A;
+  --color-danger-bg: #FBE9E7;
+
+  --color-border: #DCE4DD;
+}
+
+@theme inline {
+  --color-forest: var(--color-primary);
+  --color-action: var(--color-primary-action);
+  --color-accent: var(--color-green-accent);
+  --color-ivory: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-mint: var(--color-surface-muted);
+  --color-ink: var(--color-text-primary);
+  --color-muted: var(--color-text-secondary);
+  --color-info-bg: var(--color-info-bg);
+  --color-info-text: var(--color-info-text);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-warning-text: var(--color-warning-text);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-line: var(--color-border);
+
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-noto-devanagari), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-action);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5d1c7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb0a2;
+}
+
+/* Leaflet map polish */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 10;
+  border-radius: 0.75rem;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.625rem;
+  box-shadow: 0 8px 24px rgba(23, 63, 50, 0.14);
+  border: 1px solid var(--color-border);
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
